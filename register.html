@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - FoodHub</title>
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍔</text></svg>">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Prevent scroll button from appearing */
+        .scroll-to-top,
+        [class*="scroll-to-top"],
+        [class*="scroll"] {
+            display: none !important;
+            visibility: hidden !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
+        }
+    </style>
+</head>
+<body class="no-navbar">
+    <!-- Register Section -->
+    <section class="auth-section">
+        <div class="auth-container-split">
+            <!-- Left Section - Welcome -->
+            <div class="auth-box-right">
+                <h2 class="welcome-title">Join Us Today!</h2>
+                <p class="welcome-subtitle">Create your account and start ordering delicious food from your favorite restaurants.</p>
+                <ul class="features-list">
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Fast and secure checkout</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Track your orders in real-time</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Exclusive deals and offers</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Save your favorite restaurants</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Right Section - Register Form -->
+            <div class="auth-box-left">
+                <!-- FoodHub Logo -->
+                <div class="auth-logo-center">
+                    <a href="index.html" class="logo-center">
+                        <i class="fas fa-utensils"></i>
+                        <span>FoodHub</span>
+                    </a>
+                </div>
+                <div class="auth-header">
+                    <h2>Create Account</h2>
+                    <p>Sign up to get started</p>
+                </div>
+                <form id="registerForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>First Name</label>
+                            <input type="text" id="firstName" placeholder="Enter first name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Last Name</label>
+                            <input type="text" id="lastName" placeholder="Enter last name" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="registerEmail" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" id="phoneNumber" placeholder="Enter phone number" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <div class="password-input-wrapper">
+                            <input type="password" id="registerPassword" placeholder="Create password" required>
+                            <i class="fas fa-eye password-toggle" id="passwordToggle"></i>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Confirm Password</label>
+                        <div class="password-input-wrapper">
+                            <input type="password" id="confirmPassword" placeholder="Confirm password" required>
+                            <i class="fas fa-eye password-toggle" id="confirmPasswordToggle"></i>
+                        </div>
+                    </div>
+                    <div class="form-options-row" style="justify-content: flex-start;">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="agreeTerms" required>
+                            <span>I agree to the <a href="#" style="color: var(--primary-color); text-decoration: none;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">Terms & Conditions</a></span>
+                        </label>
+                    </div>
+                    <div id="registerMessage" class="message" style="display: none;"></div>
+                    <button type="submit" class="btn-login full-width">Create Account</button>
+                </form>
+                <div class="auth-footer">
+                    <p>Already have an account? <a href="login.html" class="signup-link">Login</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Aggressively remove any scroll-to-top buttons on register page
+        (function() {
+            function removeScrollButtons() {
+                // Remove by class
+                const scrollButtons = document.querySelectorAll('.scroll-to-top, [class*="scroll-to-top"], [class*="scroll"]');
+                scrollButtons.forEach(btn => {
+                    if (btn.classList.contains('scroll-to-top') || btn.className.includes('scroll')) {
+                        btn.style.cssText = 'display: none !important; visibility: hidden !important; opacity: 0 !important; pointer-events: none !important; position: fixed !important; bottom: -9999px !important; right: -9999px !important; width: 0 !important; height: 0 !important;';
+                        btn.remove();
+                    }
+                });
+                
+                // Remove by fixed position buttons at bottom right
+                const allFixed = document.querySelectorAll('[style*="position: fixed"], [style*="position:fixed"]');
+                allFixed.forEach(el => {
+                    const rect = el.getBoundingClientRect();
+                    if (rect.bottom > window.innerHeight - 100 && rect.right > window.innerWidth - 100) {
+                        if (el.classList.contains('scroll-to-top') || el.innerHTML.includes('arrow-up') || el.innerHTML.includes('fa-arrow')) {
+                            el.remove();
+                        }
+                    }
+                });
+            }
+            
+            // Remove immediately
+            removeScrollButtons();
+            
+            // Remove on DOMContentLoaded
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', removeScrollButtons);
+            } else {
+                removeScrollButtons();
+            }
+            
+            // Remove on load
+            window.addEventListener('load', removeScrollButtons);
+            
+            // Remove on any scroll event
+            window.addEventListener('scroll', removeScrollButtons, {passive: true});
+            
+            // Watch for new elements being added
+            const observer = new MutationObserver(function(mutations) {
+                mutations.forEach(function(mutation) {
+                    mutation.addedNodes.forEach(function(node) {
+                        if (node.nodeType === 1) { // Element node
+                            if (node.classList && (node.classList.contains('scroll-to-top') || node.className.includes('scroll'))) {
+                                node.remove();
+                            }
+                            // Also check children
+                            const scrollBtns = node.querySelectorAll && node.querySelectorAll('.scroll-to-top, [class*="scroll"]');
+                            if (scrollBtns) {
+                                scrollBtns.forEach(btn => btn.remove());
+                            }
+                        }
+                    });
+                });
+                removeScrollButtons();
+            });
+            
+            // Start observing
+            observer.observe(document.body, {
+                childList: true,
+                subtree: true
+            });
+            
+            // Remove every 100ms for first 5 seconds
+            let attempts = 0;
+            const interval = setInterval(function() {
+                removeScrollButtons();
+                attempts++;
+                if (attempts > 50) {
+                    clearInterval(interval);
+                }
+            }, 100);
+        })();
+        
+        // Register form handler
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Clear previous messages
+            const messageEl = document.getElementById('registerMessage');
+            if (messageEl) {
+                messageEl.style.display = 'none';
+                messageEl.textContent = '';
+            }
+            
+            const firstName = document.getElementById('firstName').value.trim();
+            const lastName = document.getElementById('lastName').value.trim();
+            const email = document.getElementById('registerEmail').value.trim();
+            const phone = document.getElementById('phoneNumber').value.trim();
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            // Validation
+            if (!firstName || !lastName) {
+                showMessage('registerMessage', 'Please enter both first and last name', 'error');
+                return;
+            }
+            
+            if (!email || !email.includes('@')) {
+                showMessage('registerMessage', 'Please enter a valid email address', 'error');
+                return;
+            }
+            
+            if (!phone || phone.length < 10) {
+                showMessage('registerMessage', 'Please enter a valid phone number', 'error');
+                return;
+            }
+            
+            if (password.length < 6) {
+                showMessage('registerMessage', 'Password must be at least 6 characters long', 'error');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                showMessage('registerMessage', 'Passwords do not match', 'error');
+                return;
+            }
+            
+            // Combine first and last name
+            const fullName = `${firstName} ${lastName}`;
+            
+            if (registerUser(fullName, email, phone, password)) {
+                showMessage('registerMessage', 'Account created successfully! Redirecting...', 'success');
+                setTimeout(() => {
+                    window.location.href = 'profile.html';
+                }, 1500);
+            } else {
+                showMessage('registerMessage', 'Email already exists. Please use a different email.', 'error');
+            }
+        });
+
+        function showMessage(id, message, type) {
+            const msgEl = document.getElementById(id);
+            if (msgEl) {
+                msgEl.textContent = message;
+                msgEl.className = 'message ' + type;
+                msgEl.style.display = 'block';
+                // Scroll to message if needed
+                msgEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        // Password toggle functionality
+        const passwordToggle = document.getElementById('passwordToggle');
+        const registerPassword = document.getElementById('registerPassword');
+        const confirmPasswordToggle = document.getElementById('confirmPasswordToggle');
+        const confirmPassword = document.getElementById('confirmPassword');
+        
+        if (passwordToggle && registerPassword) {
+            passwordToggle.addEventListener('click', function() {
+                if (registerPassword.type === 'password') {
+                    registerPassword.type = 'text';
+                    passwordToggle.classList.remove('fa-eye');
+                    passwordToggle.classList.add('fa-eye-slash');
+                } else {
+                    registerPassword.type = 'password';
+                    passwordToggle.classList.remove('fa-eye-slash');
+                    passwordToggle.classList.add('fa-eye');
+                }
+            });
+        }
+
+        if (confirmPasswordToggle && confirmPassword) {
+            confirmPasswordToggle.addEventListener('click', function() {
+                if (confirmPassword.type === 'password') {
+                    confirmPassword.type = 'text';
+                    confirmPasswordToggle.classList.remove('fa-eye');
+                    confirmPasswordToggle.classList.add('fa-eye-slash');
+                } else {
+                    confirmPassword.type = 'password';
+                    confirmPasswordToggle.classList.remove('fa-eye-slash');
+                    confirmPasswordToggle.classList.add('fa-eye');
+                }
+            });
+        }
+    </script>
+</body>
+</html>

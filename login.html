@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page - FoodHub</title>
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍔</text></svg>">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+</head>
+<body class="no-navbar">
+    <!-- Login Section -->
+    <section class="auth-section">
+        <div class="auth-container-split">
+            <!-- Left Section - Welcome -->
+            <div class="auth-box-right">
+                <h2 class="welcome-title">Welcome Back!</h2>
+                <p class="welcome-subtitle">Manage donations, volunteers, campaigns and make a bigger impact.</p>
+                <ul class="features-list">
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Track real-time donations</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Manage campaigns & events</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Generate reports & analytics</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Coordinate volunteers</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Right Section - Login Form -->
+            <div class="auth-box-left">
+                <!-- FoodHub Logo -->
+                <div class="auth-logo-center">
+                    <a href="index.html" class="logo-center">
+                        <i class="fas fa-utensils"></i>
+                        <span>FoodHub</span>
+                    </a>
+                </div>
+                <div class="auth-header">
+                    <h2> Login Page</h2>
+                    
+                </div>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="loginEmail" value="admin@demo.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <div class="password-input-wrapper">
+                            <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                            <i class="fas fa-eye password-toggle" id="passwordToggle"></i>
+                        </div>
+                    </div>
+                    <div class="form-options-row">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="rememberMe">
+                            <span>Remember me</span>
+                        </label>
+                        <a href="#" class="forgot-link" id="forgotPasswordLink">Forgot password?</a>
+                    </div>
+                    <button type="submit" class="btn-login full-width">Login</button>
+                </form>
+                <div class="auth-footer">
+                    <p>Don't have an account? <a href="register.html" class="signup-link">Sign up</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Forgot Password Modal -->
+    <div id="forgotPasswordModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Reset Password</h2>
+            <p>Enter your email address and we'll send you a link to reset your password.</p>
+            <form id="forgotPasswordForm">
+                <div class="form-group">
+                    <label>Email</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="resetEmail" placeholder="Enter your email" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary full-width">Send Reset Link</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Aggressively remove any scroll-to-top buttons on login page
+        (function() {
+            function removeScrollButtons() {
+                // Remove by class
+                const scrollButtons = document.querySelectorAll('.scroll-to-top, [class*="scroll-to-top"], [class*="scroll"]');
+                scrollButtons.forEach(btn => {
+                    if (btn.classList.contains('scroll-to-top') || btn.className.includes('scroll')) {
+                        btn.style.cssText = 'display: none !important; visibility: hidden !important; opacity: 0 !important; pointer-events: none !important; position: fixed !important; bottom: -9999px !important; right: -9999px !important; width: 0 !important; height: 0 !important;';
+                        btn.remove();
+                    }
+                });
+                
+                // Remove by fixed position buttons at bottom right
+                const allFixed = document.querySelectorAll('[style*="position: fixed"], [style*="position:fixed"]');
+                allFixed.forEach(el => {
+                    const rect = el.getBoundingClientRect();
+                    if (rect.bottom > window.innerHeight - 100 && rect.right > window.innerWidth - 100) {
+                        if (el.classList.contains('scroll-to-top') || el.innerHTML.includes('arrow-up') || el.innerHTML.includes('fa-arrow')) {
+                            el.remove();
+                        }
+                    }
+                });
+            }
+            
+            // Remove immediately
+            removeScrollButtons();
+            
+            // Remove on DOMContentLoaded
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', removeScrollButtons);
+            } else {
+                removeScrollButtons();
+            }
+            
+            // Remove on load
+            window.addEventListener('load', removeScrollButtons);
+            
+            // Remove on any scroll event
+            window.addEventListener('scroll', removeScrollButtons, {passive: true});
+            
+            // Watch for new elements being added
+            const observer = new MutationObserver(function(mutations) {
+                mutations.forEach(function(mutation) {
+                    mutation.addedNodes.forEach(function(node) {
+                        if (node.nodeType === 1) { // Element node
+                            if (node.classList && (node.classList.contains('scroll-to-top') || node.className.includes('scroll'))) {
+                                node.remove();
+                            }
+                            // Also check children
+                            const scrollBtns = node.querySelectorAll && node.querySelectorAll('.scroll-to-top, [class*="scroll"]');
+                            if (scrollBtns) {
+                                scrollBtns.forEach(btn => btn.remove());
+                            }
+                        }
+                    });
+                });
+                removeScrollButtons();
+            });
+            
+            // Start observing
+            observer.observe(document.body, {
+                childList: true,
+                subtree: true
+            });
+            
+            // Remove every 100ms for first 5 seconds
+            let attempts = 0;
+            const interval = setInterval(function() {
+                removeScrollButtons();
+                attempts++;
+                if (attempts > 50) {
+                    clearInterval(interval);
+                }
+            }, 100);
+        })();
+    </script>
+    <script src="js/data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Forgot Password Modal
+        const forgotPasswordLink = document.getElementById('forgotPasswordLink');
+        const forgotPasswordModal = document.getElementById('forgotPasswordModal');
+        const closeModal = document.querySelector('.close-modal');
+        const forgotPasswordForm = document.getElementById('forgotPasswordForm');
+
+        if (forgotPasswordLink) {
+            forgotPasswordLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                if (forgotPasswordModal) {
+                    forgotPasswordModal.style.display = 'flex';
+                }
+            });
+        }
+
+        if (closeModal) {
+            closeModal.addEventListener('click', function() {
+                if (forgotPasswordModal) {
+                    forgotPasswordModal.style.display = 'none';
+                }
+            });
+        }
+
+        // Close modal when clicking outside
+        if (forgotPasswordModal) {
+            window.addEventListener('click', function(e) {
+                if (e.target === forgotPasswordModal) {
+                    forgotPasswordModal.style.display = 'none';
+                }
+            });
+        }
+
+        // Handle forgot password form submission
+        if (forgotPasswordForm) {
+            forgotPasswordForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = document.getElementById('resetEmail').value;
+                alert('Password reset link has been sent to ' + email);
+                forgotPasswordModal.style.display = 'none';
+            });
+        }
+
+        // Password toggle functionality
+        const passwordToggle = document.getElementById('passwordToggle');
+        const loginPassword = document.getElementById('loginPassword');
+        
+        if (passwordToggle && loginPassword) {
+            passwordToggle.addEventListener('click', function() {
+                if (loginPassword.type === 'password') {
+                    loginPassword.type = 'text';
+                    passwordToggle.classList.remove('fa-eye');
+                    passwordToggle.classList.add('fa-eye-slash');
+                } else {
+                    loginPassword.type = 'password';
+                    passwordToggle.classList.remove('fa-eye-slash');
+                    passwordToggle.classList.add('fa-eye');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
